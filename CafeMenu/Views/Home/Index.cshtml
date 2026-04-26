@@ -1,0 +1,109 @@
+@model MenuViewModel
+@{
+    ViewData["Title"] = Model.CafeName;
+}
+
+<!-- HERO SECTION -->
+<header class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+    <div class="container hero-content text-center">
+        <div class="hero-badge">☕ Since 2020</div>
+        <h1 class="hero-title">@Model.CafeName</h1>
+        <p class="hero-slogan">@Model.CafeSlogan</p>
+        <div class="hero-divider">
+            <span></span><i class="fas fa-coffee"></i><span></span>
+        </div>
+        <a href="#menu" class="hero-btn">استكشف القائمة</a>
+    </div>
+    <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</header>
+
+<!-- MENU SECTION -->
+<main id="menu" class="menu-section">
+    <div class="container">
+
+        <!-- Category Tabs -->
+        <div class="category-nav" id="categoryNav">
+            @foreach (var cat in Model.Categories)
+            {
+                <button class="cat-tab @(cat == Model.Categories.First() ? "active" : "")"
+                        data-target="@cat.Id">
+                    <span class="cat-icon">@cat.Icon</span>
+                    <span class="cat-name-ar">@cat.NameAr</span>
+                    <span class="cat-name-en">@cat.Name</span>
+                </button>
+            }
+        </div>
+
+        <!-- Category Sections -->
+        @foreach (var category in Model.Categories)
+        {
+            <section class="menu-category @(category == Model.Categories.First() ? "active" : "")"
+                     id="cat-@category.Id">
+                <div class="section-header">
+                    <span class="section-icon">@category.Icon</span>
+                    <div>
+                        <h2 class="section-title">@category.NameAr</h2>
+                        <p class="section-subtitle">@category.Name</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    @foreach (var item in category.Items)
+                    {
+                        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+                            <div class="menu-card @(item.IsFeatured ? "featured" : "")">
+                                @if (!string.IsNullOrEmpty(item.Badge))
+                                {
+                                    <div class="card-badge">@item.Badge</div>
+                                }
+                                <div class="card-img-wrap">
+                                    <img src="@item.ImageUrl"
+                                         alt="@item.NameAr"
+                                         class="card-img"
+                                         loading="lazy"
+                                         onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80'">
+                                    <div class="card-img-overlay">
+                                        <i class="fas fa-expand-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="card-body-custom">
+                                    <h3 class="item-name-ar">@item.NameAr</h3>
+                                    <p class="item-name-en">@item.Name</p>
+                                    <p class="item-desc">@item.Description</p>
+                                    <div class="card-footer-custom">
+                                        <span class="item-price">
+                                            <span class="price-num">@item.Price</span>
+                                            <span class="price-cur">ج.م</span>
+                                        </span>
+                                        <button class="add-btn" title="أضف للطلب">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="cafe-footer">
+    <div class="container text-center">
+        <div class="footer-logo">☕ @Model.CafeName</div>
+        <p class="footer-tagline">@Model.CafeSlogan</p>
+        <div class="footer-divider"></div>
+        <div class="footer-info">
+            <span><i class="fas fa-map-marker-alt"></i> بورسعيد، مصر</span>
+            <span><i class="fas fa-clock"></i> ٨ صباحاً – ١٢ منتصف الليل</span>
+            <span><i class="fas fa-phone"></i> 01000000000</span>
+        </div>
+        <p class="footer-copy">© 2024 Noir Café — جميع الحقوق محفوظة</p>
+    </div>
+</footer>

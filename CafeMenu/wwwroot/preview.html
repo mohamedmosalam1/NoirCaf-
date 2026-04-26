@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noir Café — Menu Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{--bg-deep:#0a0804;--bg-card:#121009;--bg-card-hover:#1a160f;--bg-nav:#0d0b07;--gold:#c9a84c;--gold-light:#e8c87a;--gold-dim:#7a6530;--cream:#f5efe6;--cream-muted:#a89880;--text-primary:#f0e8d8;--text-secondary:#9e8f7a;--border:rgba(201,168,76,.15);--border-hover:rgba(201,168,76,.4);--shadow-gold:0 0 30px rgba(201,168,76,.12);--radius-card:16px;--transition:.35s cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--text-primary);font-family:'Cairo',sans-serif;overflow-x:hidden}
+.hero-section{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=85') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,8,4,.92) 0%,rgba(10,8,4,.75) 50%,rgba(10,8,4,.95) 100%)}
+.hero-content{position:relative;z-index:2;padding:2rem 1rem}
+.hero-badge{display:inline-block;border:1px solid var(--gold-dim);color:var(--gold);padding:6px 20px;border-radius:50px;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeDown 1s ease both}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,10vw,7rem);font-weight:700;color:var(--cream);line-height:1;letter-spacing:-2px;background:linear-gradient(135deg,var(--cream) 30%,var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeDown 1s .15s ease both}
+.hero-slogan{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--cream-muted);margin:1rem 0 2rem;font-weight:300;letter-spacing:1px;animation:fadeDown 1s .3s ease both}
+.hero-divider{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:2rem;animation:fadeDown 1s .45s ease both}
+.hero-divider span{height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold-dim))}
+.hero-divider span:last-child{background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.hero-divider i{color:var(--gold);font-size:1.1rem}
+.hero-btn{display:inline-block;padding:14px 42px;background:linear-gradient(135deg,var(--gold),var(--gold-dim));color:var(--bg-deep);font-family:'Cairo',sans-serif;font-weight:700;font-size:1rem;border-radius:50px;text-decoration:none;letter-spacing:1px;transition:var(--transition);box-shadow:0 4px 24px rgba(201,168,76,.3);animation:fadeDown 1s .6s ease both}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 8px 36px rgba(201,168,76,.5);color:var(--bg-deep)}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--gold-dim);font-size:1.2rem;animation:bounce 2s infinite;z-index:2}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.menu-section{padding:80px 0 60px;min-height:80vh}
+.category-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:60px;padding:6px}
+.cat-tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 28px;background:transparent;border:1px solid var(--border);border-radius:14px;color:var(--text-secondary);cursor:pointer;transition:var(--transition);font-family:'Cairo',sans-serif}
+.cat-tab .cat-icon{font-size:1.5rem}.cat-tab .cat-name-ar{font-size:.9rem;font-weight:600}.cat-tab .cat-name-en{font-size:.7rem;letter-spacing:1px;text-transform:uppercase;opacity:.6}
+.cat-tab:hover{border-color:var(--border-hover);color:var(--gold);background:rgba(201,168,76,.05)}
+.cat-tab.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.08);box-shadow:var(--shadow-gold)}
+.menu-category{display:none}.menu-category.active{display:block}
+.section-header{display:flex;align-items:center;gap:20px;margin-bottom:40px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.section-icon{font-size:2.5rem}
+.section-title{font-size:1.8rem;font-weight:700;color:var(--text-primary);line-height:1.1}
+.section-subtitle{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:.95rem;margin:0}
+.menu-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;transition:var(--transition);position:relative;height:100%;display:flex;flex-direction:column}
+.menu-card:hover{border-color:var(--border-hover);transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.5),var(--shadow-gold);background:var(--bg-card-hover)}
+.menu-card.featured{border-color:var(--gold-dim)}
+.menu-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card-badge{position:absolute;top:12px;left:12px;z-index:3;background:linear-gradient(135deg,var(--gold),var(--gold-dim));color:var(--bg-deep);font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:.5px;text-transform:uppercase}
+.card-img-wrap{position:relative;overflow:hidden;aspect-ratio:4/3;flex-shrink:0}
+.card-img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block}
+.menu-card:hover .card-img{transform:scale(1.08)}
+.card-img-overlay{position:absolute;inset:0;background:rgba(10,8,4,.4);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition);color:var(--gold);font-size:1.3rem}
+.menu-card:hover .card-img-overlay{opacity:1}
+.card-body-custom{padding:18px;display:flex;flex-direction:column;flex:1}
+.item-name-ar{font-size:1.05rem;font-weight:700;color:var(--text-primary);margin-bottom:2px}
+.item-name-en{font-family:'Playfair Display',serif;font-style:italic;font-size:.78rem;color:var(--gold);margin-bottom:8px}
+.item-desc{font-size:.78rem;color:var(--text-secondary);line-height:1.5;flex:1;margin-bottom:14px}
+.card-footer-custom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;border-top:1px solid var(--border);padding-top:12px}
+.item-price{display:flex;align-items:baseline;gap:3px}
+.price-num{font-size:1.4rem;font-weight:700;color:var(--gold-light);font-family:'Playfair Display',serif}
+.price-cur{font-size:.7rem;color:var(--gold-dim)}
+.add-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold-dim);background:transparent;color:var(--gold);cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.add-btn:hover{background:var(--gold);color:var(--bg-deep);border-color:var(--gold);transform:scale(1.12)}
+.cafe-footer{background:var(--bg-nav);border-top:1px solid var(--border);padding:50px 20px 30px;margin-top:60px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);margin-bottom:8px}
+.footer-tagline{color:var(--text-secondary);font-size:.9rem;margin-bottom:24px}
+.footer-divider{height:1px;background:var(--border);margin:20px auto;max-width:300px}
+.footer-info{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;color:var(--cream-muted);font-size:.85rem;margin-bottom:20px}
+.footer-info i{color:var(--gold);margin-left:6px}
+.footer-copy{color:var(--text-secondary);font-size:.75rem;opacity:.6;margin:0}
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(10,8,4,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 16px;margin:0 -12px;box-shadow:0 8px 32px rgba(0,0,0,.5);transition:all .3s ease}
+@media(max-width:576px){.cat-tab{padding:10px 16px}.cat-tab .cat-name-ar{font-size:.78rem}.section-header{gap:12px}.section-title{font-size:1.4rem}.card-body-custom{padding:14px}.footer-info{flex-direction:column;gap:10px;align-items:center}}
+@media(max-width:768px){.menu-section{padding:50px 0 40px}.category-nav{gap:8px}}
+</style>
+</head>
+<body>
+
+<header class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content text-center">
+    <div class="hero-badge">☕ Since 2020</div>
+    <h1 class="hero-title">Noir Café</h1>
+    <p class="hero-slogan">Where Every Sip Tells a Story</p>
+    <div class="hero-divider"><span></span><i class="fas fa-coffee"></i><span></span></div>
+    <a href="#menu" class="hero-btn">استكشف القائمة</a>
+  </div>
+  <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+</header>
+
+<main id="menu" class="menu-section">
+<div class="container">
+
+  <div class="category-nav" id="categoryNav">
+    <button class="cat-tab active" data-target="hot"><span class="cat-icon">🔥</span><span class="cat-name-ar">المشروبات الساخنة</span><span class="cat-name-en">Hot Drinks</span></button>
+    <button class="cat-tab" data-target="cold"><span class="cat-icon">❄️</span><span class="cat-name-ar">المشروبات الباردة</span><span class="cat-name-en">Cold Drinks</span></button>
+    <button class="cat-tab" data-target="specialty"><span class="cat-icon">✨</span><span class="cat-name-ar">المشروبات المميزة</span><span class="cat-name-en">Specialty</span></button>
+  </div>
+
+  <!-- HOT -->
+  <section class="menu-category active" id="cat-hot">
+    <div class="section-header"><span class="section-icon">🔥</span><div><h2 class="section-title">المشروبات الساخنة</h2><p class="section-subtitle">Hot Drinks</p></div></div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-badge">Best Seller</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=400&q=80" alt="إسبريسو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">إسبريسو</h3><p class="item-name-en">Espresso</p><p class="item-desc">Rich double shot with golden crema</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">18</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="كابتشينو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">كابتشينو</h3><p class="item-name-en">Cappuccino</p><p class="item-desc">Espresso with steamed milk foam</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">25</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1529892485617-25f63cd7b1e9?w=400&q=80" alt="فلات وايت" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">فلات وايت</h3><p class="item-name-en">Flat White</p><p class="item-desc">Velvety microfoam over double ristretto</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">28</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1561882468-9110d70d2a78?w=400&q=80" alt="لاتيه" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">لاتيه</h3><p class="item-name-en">Latte</p><p class="item-desc">Smooth espresso with steamed milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">27</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-badge">Local Fav</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1578374173705-969cbe6f2d6b?w=400&q=80" alt="قهوة تركية" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">قهوة تركية</h3><p class="item-name-en">Turkish Coffee</p><p class="item-desc">Traditional cardamom-spiced brew</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">20</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1551030173-122aabc4489c?w=400&q=80" alt="أمريكانو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">أمريكانو</h3><p class="item-name-en">Americano</p><p class="item-desc">Espresso diluted with hot water</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">22</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400&q=80" alt="موكا" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">موكا</h3><p class="item-name-en">Mocha</p><p class="item-desc">Espresso with chocolate and steamed milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">30</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1545042746-ec9e2e13a6ac?w=400&q=80" alt="شاي لاتيه" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">شاي لاتيه</h3><p class="item-name-en">Chai Latte</p><p class="item-desc">Spiced tea with steamed milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">24</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- COLD -->
+  <section class="menu-category" id="cat-cold">
+    <div class="section-header"><span class="section-icon">❄️</span><div><h2 class="section-title">المشروبات الباردة</h2><p class="section-subtitle">Cold Drinks</p></div></div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-badge">Signature</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="كولد برو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">كولد برو</h3><p class="item-name-en">Cold Brew</p><p class="item-desc">12-hour steeped dark roast over ice</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">32</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&q=80" alt="آيس لاتيه" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">آيس لاتيه</h3><p class="item-name-en">Iced Latte</p><p class="item-desc">Chilled espresso over creamy milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">29</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80" alt="فرابتشينو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">فرابتشينو</h3><p class="item-name-en">Frappuccino</p><p class="item-desc">Blended ice coffee with whipped cream</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">35</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-badge">Trending</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400&q=80" alt="ماتشا لاتيه" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">ماتشا لاتيه</h3><p class="item-name-en">Matcha Latte</p><p class="item-desc">Japanese green tea with oat milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">33</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" alt="آيس أمريكانو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">آيس أمريكانو</h3><p class="item-name-en">Iced Americano</p><p class="item-desc">Double espresso chilled over ice</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">24</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1553530666-ba11a90b0868?w=400&q=80" alt="سموذي فراولة" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">سموذي فراولة</h3><p class="item-name-en">Strawberry Smoothie</p><p class="item-desc">Fresh berries blended with yogurt</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">30</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" alt="مانجو تانجو" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">مانجو تانجو</h3><p class="item-name-en">Mango Tango</p><p class="item-desc">Fresh mango shake with mint</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">28</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400&q=80" alt="ليمون بالنعناع" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">ليمون بالنعناع</h3><p class="item-name-en">Lemonade Mint</p><p class="item-desc">Fresh squeezed lemon with crushed mint</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">22</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- SPECIALTY -->
+  <section class="menu-category" id="cat-specialty">
+    <div class="section-header"><span class="section-icon">✨</span><div><h2 class="section-title">المشروبات المميزة</h2><p class="section-subtitle">Specialty</p></div></div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card featured"><div class="card-badge">Chef's Pick</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&q=80" alt="خلطة نوار" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">خلطة نوار المميزة</h3><p class="item-name-en">Noir Signature Blend</p><p class="item-desc">Our secret recipe — hazelnut, dark roast, cream</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">45</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-badge">New</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=400&q=80" alt="روز لاتيه" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">روز لاتيه</h3><p class="item-name-en">Rose Latte</p><p class="item-desc">Floral rose syrup with warm steamed milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">38</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1590165482129-1b8b27698780?w=400&q=80" alt="دالجونا" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">قهوة دالجونا</h3><p class="item-name-en">Dalgona Coffee</p><p class="item-desc">Whipped coffee foam over iced milk</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">35</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3"><div class="menu-card"><div class="card-badge">New</div><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1571658735792-9e7a9e2f0451?w=400&q=80" alt="لافندر كلاود" loading="lazy"><div class="card-img-overlay"><i class="fas fa-expand-alt"></i></div></div><div class="card-body-custom"><h3 class="item-name-ar">سحابة اللافندر</h3><p class="item-name-en">Lavender Cloud</p><p class="item-desc">Lavender-infused latte with vanilla foam</p><div class="card-footer-custom"><span class="item-price"><span class="price-num">40</span><span class="price-cur">ج.م</span></span><button class="add-btn"><i class="fas fa-plus"></i></button></div></div></div></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="cafe-footer">
+  <div class="container text-center">
+    <div class="footer-logo">☕ Noir Café</div>
+    <p class="footer-tagline">Where Every Sip Tells a Story</p>
+    <div class="footer-divider"></div>
+    <div class="footer-info">
+      <span><i class="fas fa-map-marker-alt"></i> بورسعيد، مصر</span>
+      <span><i class="fas fa-clock"></i> ٨ صباحاً – ١٢ منتصف الليل</span>
+      <span><i class="fas fa-phone"></i> 01000000000</span>
+    </div>
+    <p class="footer-copy">© 2024 Noir Café — جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const tabs=document.querySelectorAll('.cat-tab'),sections=document.querySelectorAll('.menu-category');
+  tabs.forEach(tab=>{tab.addEventListener('click',()=>{const t=tab.dataset.target;tabs.forEach(x=>x.classList.remove('active'));tab.classList.add('active');sections.forEach(s=>{s.classList.remove('active');s.style.opacity='0'});const ts=document.getElementById('cat-'+t);if(ts){ts.classList.add('active');requestAnimationFrame(()=>{ts.style.transition='opacity .4s ease';ts.style.opacity='1'})}})});
+  document.querySelector('.menu-category.active').style.opacity='1';
+  document.querySelectorAll('.add-btn').forEach(btn=>{btn.addEventListener('click',function(){this.innerHTML='<i class="fas fa-check"></i>';this.style.cssText='background:var(--gold);border-color:var(--gold);color:var(--bg-deep)';setTimeout(()=>{this.innerHTML='<i class="fas fa-plus"></i>';this.style.cssText=''},1200)})});
+  const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>{e.target.style.opacity='1';e.target.style.transform='translateY(0)'},i*60);obs.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.menu-card').forEach(c=>{c.style.opacity='0';c.style.transform='translateY(24px)';c.style.transition='opacity .5s ease,transform .5s ease,border-color .35s,box-shadow .35s,background .35s';obs.observe(c)});
+  const nav=document.getElementById('categoryNav');if(nav){const off=nav.getBoundingClientRect().top+window.scrollY-16;window.addEventListener('scroll',()=>{nav.classList.toggle('sticky-nav',window.scrollY>off)},{passive:true})}
+});
+</script>
+</body>
+</html>
